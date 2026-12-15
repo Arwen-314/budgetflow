@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BudgetFlow</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>BudgetFlow</div>
+  <div class="top-r">
+    <span class="badge"><i></i>Saved</span>
+    <span id="today" class="today"></span>
+    <button class="icon-btn" id="backup" title="Download backup (JSON)" aria-label="Download backup">⬇</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="stack">
+    <div class="row between">
+      <h2>Overview</h2>
+      <div class="monthnav"><button id="prev" aria-label="Previous month">‹</button><span id="monthLabel"></span><button id="next" aria-label="Next month">›</button></div>
+    </div>
+    <div class="stats" id="stats"></div>
+
+    <div class="row between"><h3>Accounts <small id="accCount"></small></h3></div>
+    <div class="accounts" id="accounts"></div>
+
+    <div class="row between"><h3>Budgets <small id="budCount"></small></h3><button class="btn ghost" id="addBudget">+ Add budget</button></div>
+    <div class="card" id="budgets"></div>
+  </section>
+
+  <aside class="card form" id="formCard">
+    <h3 id="formTitle">Add transaction</h3>
+    <label>Date<input type="date" id="fDate"></label>
+    <label><span id="lblName">Transaction name</span><input id="fName" placeholder="e.g. Grocery run, Freelance pay"></label>
+    <label>Amount<div class="money"><b>₱</b><input id="fAmount" type="number" step="0.01" min="0" placeholder="0.00"></div></label>
+    <div class="lbl">Transaction type</div>
+    <div class="seg" id="types">
+      <button type="button" data-type="income">↗ Income</button>
+      <button type="button" data-type="expense" class="on exp">× Expense</button>
+      <button type="button" data-type="transfer">⇄ Transfer</button>
+    </div>
+    <label><span id="lblAcc">Account</span><select id="fAcc"></select></label>
+    <label id="rowTo" hidden>To account<select id="fTo"></select></label>
+    <label id="rowCat">Category<select id="fCat"></select></label>
+    <label>Notes (optional)<textarea id="fNotes" maxlength="250" rows="2" placeholder="Anything worth remembering"></textarea><small class="count" id="count">0 / 250</small></label>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row"><button class="btn primary grow" id="save">Add transaction</button><button class="btn ghost" id="clear">Clear</button></div>
+  </aside>
+
+  <section class="stack">
+    <div class="card">
+      <div class="row between"><h3>Transaction history</h3><div class="row"><small id="histMonth"></small><button class="btn ghost" id="statement">⬇ Download statement</button></div></div>
+      <input id="q" placeholder="Search transactions by name">
+      <div class="row filters"><select id="fltAcc"></select><select id="fltCat"></select></div>
+      <div class="seg tabs" id="tabs"><button data-f="all" class="on dark">All</button><button data-f="income">Income</button><button data-f="expense">Expense</button></div>
+      <div id="list"></div>
+    </div>
+
+    <h3>Monthly statistics <small id="statMonth"></small></h3>
+    <div class="card"><div class="row between"><h4>Expenses by category</h4><small id="expTotal"></small></div><div id="donut"></div></div>
+    <div class="card"><div class="row between"><h4>Income vs expenses</h4><small>Last 6 months</small></div><div id="bars"></div></div>
+    <div class="card"><h4>Top spending categories</h4><div id="top"></div></div>
+    <div class="card"><h4>Net savings</h4><div id="net"></div></div>
+  </section>
+</main>
+
+<dialog id="accDlg"><form method="dialog" id="accForm">
+  <h3>Add account</h3><p class="muted">Accounts group your money by wallet or bank.</p>
+  <label>Account name<input id="aName" placeholder="e.g. GCash" required></label>
+  <label>Starting balance<div class="money"><b>₱</b><input id="aBal" type="number" step="0.01" value="0"></div></label>
+  <div class="lbl">Icon</div><div class="picks" id="aIcons"></div>
+  <div class="lbl">Stripe color</div><div class="picks" id="aColors"></div>
+  <label>Custom color<input type="color" id="aCustom" value="#ef4444"></label>
+  <div class="row"><button class="btn primary grow" value="ok">Add account</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<dialog id="budDlg"><form method="dialog" id="budForm">
+  <h3>Add budget</h3><p class="muted">Budgets track your spending in the categories you choose.</p>
+  <label>Budget name<input id="bName" placeholder="e.g. Food" required></label>
+  <label>Monthly limit<div class="money"><b>₱</b><input id="bLimit" type="number" step="0.01" min="0" placeholder="0.00" required></div></label>
+  <div class="lbl">Expense categories</div><div class="catbox" id="bCats"></div>
+  <div class="row"><button class="btn primary grow" value="ok">Add budget</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
